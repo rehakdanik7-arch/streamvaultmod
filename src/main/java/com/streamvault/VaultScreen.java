@@ -169,8 +169,13 @@ public class VaultScreen extends Screen {
                 Item it = filtered.get(i);
                 int x = originX + c * CELL, y = top + r * CELL;
                 ctx.drawItem(new ItemStack(it), x + 2, y + 2);
-                if (it == AuctionState.selItem) ctx.drawBorder(x, y, CELL, CELL, 0xFF55FF55);
-                if (mouseX >= x && mouseX < x + CELL && mouseY >= y && mouseY < y + CELL) {
+if (it == AuctionState.selItem) {
+    int g = 0xFF55FF55;
+    ctx.fill(x, y, x + CELL, y + 1, g);
+    ctx.fill(x, y + CELL - 1, x + CELL, y + CELL, g);
+    ctx.fill(x, y, x + 1, y + CELL, g);
+    ctx.fill(x + CELL - 1, y, x + CELL, y + CELL, g);
+}                if (mouseX >= x && mouseX < x + CELL && mouseY >= y && mouseY < y + CELL) {
                     hover = AuctionState.name(it);
                 }
             }
